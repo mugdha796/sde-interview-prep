@@ -12,6 +12,5 @@ public class KnowledgebaseApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(KnowledgebaseApplication.class, args);
-		//System.out.println("Hey world");
 	}
 }
