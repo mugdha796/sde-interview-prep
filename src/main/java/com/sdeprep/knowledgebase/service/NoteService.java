@@ -1,6 +1,7 @@
 package com.sdeprep.knowledgebase.service;
 
 import com.sdeprep.knowledgebase.entity.Note;
+import com.sdeprep.knowledgebase.entity.NoteType;
 import com.sdeprep.knowledgebase.repository.NoteRepository;
 import org.springframework.stereotype.Service;
 
@@ -33,6 +34,10 @@ public class NoteService {
         note.setContent(newNote.getContent());
         return repository.save(note);
 
+    }
+
+    public List<Note> getNotesByType(NoteType type) {
+        return repository.findAllByType(type);
     }
 
     public void deleteNode(Long id){

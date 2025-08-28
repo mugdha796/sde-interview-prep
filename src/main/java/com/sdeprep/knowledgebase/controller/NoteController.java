@@ -1,9 +1,8 @@
 package com.sdeprep.knowledgebase.controller;
 
 import com.sdeprep.knowledgebase.entity.Note;
-import com.sdeprep.knowledgebase.entity.Problem;
+import com.sdeprep.knowledgebase.entity.NoteType;
 import com.sdeprep.knowledgebase.service.NoteService;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -40,6 +39,11 @@ public class NoteController {
     @DeleteMapping("/{id}")
     public void deleteNote(@PathVariable Long id){
         service.deleteNode(id);
+    }
+
+    @GetMapping("/type/{type}")
+    public List<Note> getNotesByType(@PathVariable NoteType type) {
+        return service.getNotesByType(type);
     }
 
 

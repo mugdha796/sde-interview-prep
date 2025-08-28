@@ -1,8 +1,6 @@
 package com.sdeprep.knowledgebase.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -20,5 +18,8 @@ public class Note {
     private Long id;
     private String title;
     private String content;
+
+    @Enumerated(EnumType.STRING)
+    private NoteType type;
     private LocalDateTime createdAt;
 }
